@@ -2,6 +2,41 @@
   "format": 1,
   "interfaces": [
     {
+      "id": "trp-scannerpro",
+      "name": "TRP ScannerPro",
+      "description": "A handheld-scanner style player for phones: live feed, queue, hold, avoid, replay, talkgroup selection and search.",
+      "repository": "https://github.com/MoonFire711/TRP-ScannerPro",
+      "homepage": "https://github.com/MoonFire711/TRP-ScannerPro",
+      "license": "MIT",
+      "tier": "community",
+      "version": "0.6.3",
+      "api": 1,
+      "access": "listen",
+      "tag": "v0.6.3",
+      "commit": "6ccaea341745d478201a2f80db3cda732ee84053",
+      "asset": {
+        "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.6.3/trp-scannerpro-0.6.3.zip",
+        "sha256": "7ad1a799a17d5a79a148477951ec91b575c8944f9666dd0a8af1210695b3e386"
+      },
+      "screenshots": [
+        {
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.6.3/trp-scannerpro-0.6.3-main.png",
+          "sha256": "228aaaddccf185d0ffb93becbe8d0e17acb41633d11a503f09afb01c0fbabe3a",
+          "caption": "Main screen with the glowing orange keys"
+        },
+        {
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.6.3/trp-scannerpro-0.6.3-search.png",
+          "sha256": "cfee345f5ab810837aa1f62335d54a3f637a1869f21194e194964b3f4d0c3dbf",
+          "caption": "Search, with the playing line scrolling"
+        },
+        {
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.6.3/trp-scannerpro-0.6.3-classic-keys.png",
+          "sha256": "dab78a35e4fed01fa4243f1a0897befa1c11d6201c5f6b85730aaa833397ecf4",
+          "caption": "Classic oval key style"
+        }
+      ]
+    },
+    {
       "id": "trunk-city-2000",
       "name": "Trunk City 2000",
       "description": "An isometric city for each radio system, built from its talkgroups. Every call sends someone out: fire trucks, ambulances, buses, plows. Now and then, a flying saucer comes for a cow.",
