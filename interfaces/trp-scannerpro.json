@@ -6,33 +6,33 @@
   "homepage": "https://github.com/MoonFire711/TRP-ScannerPro",
   "license": "MIT",
   "tier": "community",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "api": 1,
   "access": "listen",
-  "tag": "v0.7.0",
-  "commit": "13cacc02059b600225c45346c9f9fccb36166615",
+  "tag": "v0.7.1",
+  "commit": "dd8771503a18b5a339693b7e2ecd1b7ce82bfc9d",
   "asset": {
-    "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.0/trp-scannerpro-0.7.0.zip",
-    "sha256": "c7470bb56c981459dd50acb68b403035f3a9b3549d350446ceeb4527f98999bd"
+    "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.1/trp-scannerpro-0.7.1.zip",
+    "sha256": "10e58fe08b5b2e0d6db715d7d2f088cfa6c5d857ea3ce6c7bb02be072cbda256"
   },
   "screenshots": [
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.0/trp-scannerpro-0.7.0-main.png",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.1/trp-scannerpro-0.7.1-main.png",
       "sha256": "19cd73887a2b17977453fdd2bc47b4d782c46b41ef2fa74b3597a9d75679c8a0",
       "caption": "Main screen with the glowing orange keys"
     },
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.0/trp-scannerpro-0.7.0-select.png",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.1/trp-scannerpro-0.7.1-select.png",
       "sha256": "b1e9eb3a2d29ccb696858b9a8159f18407d5cc121ece12f038af38537919a028",
       "caption": "Select Talkgroups, with a key for each tag and group"
     },
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.0/trp-scannerpro-0.7.0-search.png",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.1/trp-scannerpro-0.7.1-search.png",
       "sha256": "a298d800d5d1fc94c1523e51cfa7561f24e940d2188886788d0d11ec4fcb4887",
       "caption": "Search, filtered by several tags and a group"
     },
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.0/trp-scannerpro-0.7.0-classic-keys.png",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.1/trp-scannerpro-0.7.1-classic-keys.png",
       "sha256": "8c0fd0328b1865295edbe44222515d718f309a407b7b8e8998f9b273cb3178c4",
       "caption": "Classic oval key style"
     }
