@@ -1,211 +1,40 @@
 {
-  "format": 1,
-  "interfaces": [
+  "id": "trp-scannerpro",
+  "name": "TRP ScannerPro",
+  "description": "A handheld-scanner style player for phones: live feed, queue, hold, avoid, replay, talkgroup selection and search.",
+  "repository": "https://github.com/MoonFire711/TRP-ScannerPro",
+  "homepage": "https://github.com/MoonFire711/TRP-ScannerPro",
+  "license": "MIT",
+  "tier": "community",
+  "version": "0.7.3",
+  "api": 1,
+  "access": "listen",
+  "tag": "v0.7.3",
+  "commit": "dcf3c1692f87221f5efdf5fb3cb42f2197557da4",
+  "asset": {
+    "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3.zip",
+    "sha256": "d9276c47206fa794a2db2c70840fdcaba2a3bb594295a8a9b2ff98f822b3edca"
+  },
+  "screenshots": [
     {
-      "id": "trp-scannerpro",
-      "name": "TRP ScannerPro",
-      "description": "A handheld-scanner style player for phones: live feed, queue, hold, avoid, replay, talkgroup selection and search.",
-      "repository": "https://github.com/MoonFire711/TRP-ScannerPro",
-      "homepage": "https://github.com/MoonFire711/TRP-ScannerPro",
-      "license": "MIT",
-      "tier": "community",
-      "version": "0.7.3",
-      "api": 1,
-      "access": "listen",
-      "tag": "v0.7.3",
-      "commit": "dcf3c1692f87221f5efdf5fb3cb42f2197557da4",
-      "asset": {
-        "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3.zip",
-        "sha256": "d9276c47206fa794a2db2c70840fdcaba2a3bb594295a8a9b2ff98f822b3edca"
-      },
-      "screenshots": [
-        {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-main.png",
-          "sha256": "a3329abc224d38d1994edf176760bea06f21827ec3940574af1cbee0e60cb5b7",
-          "caption": "Main screen with the glowing orange keys"
-        },
-        {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-select.png",
-          "sha256": "b1e9eb3a2d29ccb696858b9a8159f18407d5cc121ece12f038af38537919a028",
-          "caption": "Select Talkgroups, with a key for each tag and group"
-        },
-        {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-search.png",
-          "sha256": "a5ad0d922fdfa69c958f506506416bf30006fe10113e705ecf88d16af47ac4ae",
-          "caption": "Search, with its filters folded under FILTER"
-        },
-        {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-classic-keys.png",
-          "sha256": "c193d2bf4386fa40b479b143864c3612d2360269ebb7f3d4783cd83e22ea693c",
-          "caption": "Classic oval key style"
-        }
-      ]
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-main.png",
+      "sha256": "a3329abc224d38d1994edf176760bea06f21827ec3940574af1cbee0e60cb5b7",
+      "caption": "Main screen with the glowing orange keys"
     },
     {
-      "id": "trunk-city-2000",
-      "name": "Trunk City 2000",
-      "description": "An isometric city for each radio system, built from its talkgroups. Every call sends someone out: fire trucks, ambulances, buses, plows. Now and then, a flying saucer comes for a cow.",
-      "repository": "https://github.com/TrunkRecorder/trunk-city-2000",
-      "license": "MIT",
-      "tier": "official",
-      "version": "0.5.1",
-      "api": 1,
-      "access": "listen",
-      "tag": "v0.5.1",
-      "commit": "3ac0712079c8ec99b1f0126b94578fcc2b096ef6",
-      "asset": {
-        "url": "https://github.com/TrunkRecorder/trunk-city-2000/releases/download/v0.5.1/trunk-city-2000-0.5.1.zip",
-        "sha256": "c7e55a7be698807e550ac34ac864d9168e60975008e537b61a9a481129a673f7"
-      },
-      "screenshots": [
-        {
-          "url": "https://github.com/TrunkRecorder/trunk-city-2000/releases/download/v0.5.1/trunk-city-2000-0.5.1-main.png",
-          "sha256": "a192378310c9ababab14ead4f0de7ab5f08f7b61ecc980f75bfd4e6a1f4d7f4e",
-          "caption": "Radios on the air as vehicles and buildings, glowing with their names while they talk"
-        },
-        {
-          "url": "https://github.com/TrunkRecorder/trunk-city-2000/releases/download/v0.5.1/trunk-city-2000-0.5.1-quad.png",
-          "sha256": "76285d646e5599bbbebc63ad2edc435eae0042cee5e5bf1adb5f5a567a5d808f",
-          "caption": "Four systems at once, each with its own headlines"
-        },
-        {
-          "url": "https://github.com/TrunkRecorder/trunk-city-2000/releases/download/v0.5.1/trunk-city-2000-0.5.1-planning.png",
-          "sha256": "bec1316b54ee22aa6f4f28380f205777120382ca0414ef8dda17a04714a19eed",
-          "caption": "City Planning: which systems and talkgroups count, and what each one is"
-        }
-      ]
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-select.png",
+      "sha256": "b1e9eb3a2d29ccb696858b9a8159f18407d5cc121ece12f038af38537919a028",
+      "caption": "Select Talkgroups, with a key for each tag and group"
     },
     {
-      "id": "trunk-classic",
-      "name": "Trunk Classic",
-      "description": "A classic text-mode trunk tracker view: each site's control channel, the channels in use, talkgroups, radios and their affiliations, calls, neighboring sites, patches and the control channel's messages as they come.",
-      "repository": "https://github.com/taclane/trunk-classic",
-      "license": "MIT",
-      "tier": "community",
-      "version": "0.2.3",
-      "api": 1,
-      "access": "listen",
-      "tag": "v0.2.3",
-      "commit": "d07d6659dd78dc0f395bee4c0d1c5c74dc6ef565",
-      "asset": {
-        "url": "https://github.com/taclane/trunk-classic/releases/download/v0.2.3/trunk-classic-0.2.3.zip",
-        "sha256": "5fb1470d8949a2b132306d81645ecdcef0ca430aa9c48ca04e68d0e1c1b727d0"
-      },
-      "screenshots": [
-        {
-          "url": "https://github.com/taclane/trunk-classic/releases/download/v0.2.3/trunk-classic-0.2.3-main.png",
-          "sha256": "088a149618098795a86a689184d60c3a870597b670c4374a91b942849367dbdb",
-          "caption": "Channels, the control channel's messages, and the talkgroups heard"
-        },
-        {
-          "url": "https://github.com/taclane/trunk-classic/releases/download/v0.2.3/trunk-classic-0.2.3-users.png",
-          "sha256": "1c52e12cf437c1512b5e2bb6bcb6c17694d36e676dec667827617212ffac6d5c",
-          "caption": "Radios: their affiliations, registrations and airtime, with the column picker open"
-        },
-        {
-          "url": "https://github.com/taclane/trunk-classic/releases/download/v0.2.3/trunk-classic-0.2.3-phone.png",
-          "sha256": "cff99ecf123b4af23a7ae84fcc894a42e93905500c7857f06aaeccd85aa19c76",
-          "caption": "At phone width"
-        }
-      ]
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-search.png",
+      "sha256": "a5ad0d922fdfa69c958f506506416bf30006fe10113e705ecf88d16af47ac4ae",
+      "caption": "Search, with its filters folded under FILTER"
     },
     {
-      "id": "trunk-rain",
-      "name": "Vocoder Rain",
-      "description": "Live digital voice as digital rain: each 20 ms vocoder frame falls as a streak of its own bits, tagged with its talkgroup and talker, over a faint layer of the control channel's messages. A novelty.",
-      "repository": "https://github.com/taclane/trunk-rain",
-      "license": "MIT",
-      "tier": "community",
-      "version": "0.2.0",
-      "api": 1,
-      "access": "listen",
-      "tag": "v0.2.0",
-      "commit": "69503a717d7b0c1dae1cdc6d1340dabe9030ff21",
-      "asset": {
-        "url": "https://github.com/taclane/trunk-rain/releases/download/v0.2.0/trunk-rain-0.2.0.zip",
-        "sha256": "3fd22bbb63f51fb934695264a43d85297443e9f2252fd9dd63e843f3e8434bda"
-      },
-      "screenshots": [
-        {
-          "url": "https://github.com/taclane/trunk-rain/releases/download/v0.2.0/trunk-rain-0.2.0-main.png",
-          "sha256": "2d96e4a9218b6e43d885ad4ee9bbfa7ecba0656bd274fe19ab0a42f758789ef1",
-          "caption": "Each streak is a talker's vocoder frames in hex, bright at the head and dimming behind; damaged frames fall in red, tags name the talkgroup and the radio, and the control channel is a faint layer behind"
-        },
-        {
-          "url": "https://github.com/taclane/trunk-rain/releases/download/v0.2.0/trunk-rain-0.2.0-kana.png",
-          "sha256": "592ea1e6e4239d07ab09639cc1a674854f9ad4850662aa12c6afa12606c0efb2",
-          "caption": "Mirrored kana, digits and symbols, coloured by talkgroup, with the control channel a little brighter"
-        }
-      ]
-    },
-    {
-      "id": "trunk-tris",
-      "name": "Trunk-tris",
-      "description": "A relaxing game of Tetris for each radio system, played by the computer, its pieces made by the control channel: grants, affiliations and registrations. NES or Game Boy look, music, high scores.",
-      "repository": "https://github.com/TrunkRecorder/trunk-tris",
-      "license": "MIT",
-      "tier": "official",
-      "version": "0.4.0",
-      "api": 1,
-      "access": "listen",
-      "tag": "v0.4.0",
-      "commit": "03a43d59d5197fe7477f26cbd937c6bd91dd8c44",
-      "asset": {
-        "url": "https://github.com/TrunkRecorder/trunk-tris/releases/download/v0.4.0/trunk-tris-0.4.0.zip",
-        "sha256": "36121eeb40faf952e89c32ab60bab91e645ced31591425cb71773cf3468f37a3"
-      },
-      "screenshots": [
-        {
-          "url": "https://github.com/TrunkRecorder/trunk-tris/releases/download/v0.4.0/trunk-tris-0.4.0-main.png",
-          "sha256": "f98f6162cffd803008e5c8d13d9281eddecd4b958906aae0d4a72e9df60130f7",
-          "caption": "Two systems' games side by side, each piece made by a message on that system's control channel"
-        },
-        {
-          "url": "https://github.com/TrunkRecorder/trunk-tris/releases/download/v0.4.0/trunk-tris-0.4.0-gameboy.png",
-          "sha256": "13150c575dc9ada8453bb197667e1af6554c771db37bfda1cf6789ee44cd7535",
-          "caption": "The Game Boy look: the LCD's dot matrix, its shadows and its slow pixels, in the green of the first Game Boy"
-        },
-        {
-          "url": "https://github.com/TrunkRecorder/trunk-tris/releases/download/v0.4.0/trunk-tris-0.4.0-four.png",
-          "sha256": "3f564727a0756b173e4c1018eb409198d80a47590d243fe05fed344c76d658b1",
-          "caption": "As many games as the screen fits; with more systems than that, they take turns"
-        },
-        {
-          "url": "https://github.com/TrunkRecorder/trunk-tris/releases/download/v0.4.0/trunk-tris-0.4.0-scores.png",
-          "sha256": "0f321816597603fd2b7aa7d4d86de68d09bedbe07fe87395f1c2594e30b87177",
-          "caption": "Game over, and one high score table for every system"
-        }
-      ]
-    },
-    {
-      "id": "trunkamp",
-      "name": "Trunkamp",
-      "description": "A Winamp-style player: live audio and recorded calls, with an equalizer.",
-      "repository": "https://github.com/ge0metrix/TrunkAmp",
-      "homepage": "https://github.com/ge0metrix/TrunkAmp",
-      "license": "MIT",
-      "tier": "community",
-      "version": "1.0.4",
-      "api": 1,
-      "access": "listen",
-      "tag": "v1.0.4",
-      "commit": "fccb49e0d0ebd14ef5a203120964c92f9e275a4d",
-      "asset": {
-        "url": "https://github.com/ge0metrix/TrunkAmp/releases/download/v1.0.4/trunkamp-1.0.4.zip",
-        "sha256": "9fcd272605230c9285220c6695ae309e689c612a978cc3d7a50537d7c271fad4"
-      },
-      "screenshots": [
-        {
-          "url": "https://github.com/ge0metrix/TrunkAmp/releases/download/v1.0.4/trunkamp-1.0.4-Full.png",
-          "sha256": "6f4fb0b9ed4a799b90db8e8b44e1b10470b7b626ac04e909326b1f07fed10841",
-          "caption": "The player, with the playlist"
-        },
-        {
-          "url": "https://github.com/ge0metrix/TrunkAmp/releases/download/v1.0.4/trunkamp-1.0.4-Phone.png",
-          "sha256": "0b1be8ff3e8975312f28be6bf2b0c19f4526b2b19a43fe9538cd04a62a6cddbb",
-          "caption": "At phone width"
-        }
-      ]
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.3/trp-scannerpro-0.7.3-classic-keys.png",
+      "sha256": "c193d2bf4386fa40b479b143864c3612d2360269ebb7f3d4783cd83e22ea693c",
+      "caption": "Classic oval key style"
     }
   ]
 }
