@@ -6,39 +6,39 @@
   "homepage": "https://github.com/MoonFire711/TRP-ScannerPro",
   "license": "MIT",
   "tier": "community",
-  "version": "0.7.7",
+  "version": "1.0.0",
   "api": 1,
   "access": "listen",
-  "tag": "v0.7.7",
-  "commit": "ac0a8788173617b9bfb7ec72ebd9c02e1b456ad5",
+  "tag": "v1.0.0",
+  "commit": "3474687e310b87c1275452b92a8ac9e00ee672a4",
   "asset": {
-    "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.7/trp-scannerpro-0.7.7.zip",
-    "sha256": "7f13abcaecd46dd49ba35f55f8330c3b0e048b7ad1601dddb267cd292c7f9145"
+    "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.0.0/trp-scannerpro-1.0.0.zip",
+    "sha256": "ae345c113ca51651df66e9f032ae118fc720f47658bb15728a80ad2b80a879b7"
   },
   "screenshots": [
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.7/trp-scannerpro-0.7.7-main.png",
-      "sha256": "fc351b41bf29073fd21aee053d96e0e4e2c4eaf17194bd75320ee46dd132c242",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.0.0/trp-scannerpro-1.0.0-main.png",
+      "sha256": "3a2c27a364a88632e8ce595038a6dc877c4dabe67d5a3a0723c3a9685ec1b27b",
       "caption": "Main screen with the glowing orange keys, playing a queued call"
     },
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.7/trp-scannerpro-0.7.7-select.png",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.0.0/trp-scannerpro-1.0.0-select.png",
       "sha256": "be53cebc246a2764825b91a885086a8dcebe3fa87a8852bd7fea40ce551ccaac",
       "caption": "Select Talkgroups, with a key for each tag and group"
     },
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.7/trp-scannerpro-0.7.7-search.png",
-      "sha256": "5b6776c9b199c1c63d69891ece004a1edae56d65b9751f9c3dd1f107b44f6a23",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.0.0/trp-scannerpro-1.0.0-search.png",
+      "sha256": "7471a27eeb528bacbb80a994d34fc1daa1acdde43592cd41ec204b2e36017625",
       "caption": "Search below the display, with its FILTER and COLUMNS keys"
     },
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.7/trp-scannerpro-0.7.7-night-mode.png",
-      "sha256": "2ac6e02594fd4470d73cbc9fcdf6ec851de6d9f376d452a0d63907ca90606f3b",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.0.0/trp-scannerpro-1.0.0-night-mode.png",
+      "sha256": "e839d07e9ec4969bdc52d83737debc5bfcda9ec5f2a093a0feaba243adde4178",
       "caption": "Night mode: the red-amber backlight (hold HOLD TG)"
     },
     {
-      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v0.7.7/trp-scannerpro-0.7.7-backlight-off-keys.png",
-      "sha256": "febd3c572962b0259c2c6215b3e8dab899e2febab027f0cfd09d1e4ca49b9396",
+      "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.0.0/trp-scannerpro-1.0.0-backlight-off-keys.png",
+      "sha256": "5f6426076c36fd8ffb77a82e979f4431b4d568da18e741012dbee3f1725b555f",
       "caption": "Backlight off key style: the same keys with no color"
     }
   ]
