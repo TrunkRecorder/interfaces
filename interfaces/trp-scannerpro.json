@@ -10,40 +10,40 @@
   "api": 1,
   "access": "listen",
   "tag": "v1.2.0",
-  "commit": "3b4f8ec2f4d95fc31cf26f76a00fa1f80f5fb56a",
+  "commit": "ed160ed93aa39fd0330b86696e9428a6c9f7ccb3",
   "asset": {
     "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0.zip",
-    "sha256": "546dfcecd3954674290e0e26cc264ca5f111dd53b0a473f935b5a6b25781e48d"
+    "sha256": "dfda8b2572179fd9ee2b3906d7253842565b2321dd6649fd13496b3d905b8658"
   },
   "screenshots": [
     {
       "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-main.png",
-      "sha256": "f70773a4910b72bf5ee977869b22c5bd2645b44b1566518a7f1eb2e215bd6f00",
+      "sha256": "b86b840539923fbe64878f76147bb381612ba43c343a1ed063581f5c9ccde14d",
       "caption": "Main screen with the Backlight off keys (the default), playing a queued call"
     },
     {
       "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-select.png",
-      "sha256": "091b79d81fb08c2a958feb234c931656ac9a360ee0447a64163f56fbb0c4d0c1",
+      "sha256": "54bb8c9b8cd609cec8c22d70cb416b4e80d9ad27f108657d59305074a216eb1a",
       "caption": "Select Talkgroups with a scan list loaded, an alert tone on Metro Fire Dispatch and a talkgroup renamed"
     },
     {
       "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-night-mode.png",
-      "sha256": "d5e64d72e7bfe8b68083944ff5271cdbdbe638db33300db7738f731b626df399",
+      "sha256": "c5db35bf42edba244bbe53a228d27442c21b0d78c9d6a71a17a18599f31497a2",
       "caption": "Night mode: the red-amber backlight (hold HOLD TG)"
     },
     {
       "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-glowing-keys.png",
-      "sha256": "9dccfaa9a648045440daae7cb055e71c16f98b5e0a1ee624c236903fef539af7",
+      "sha256": "ff5a0e37e7cedf8d2566fbf65c54ab07bb138856cdf9e808fc4d6cb3ac4c2d67",
       "caption": "Glowing orange keys, one of seven key colors"
     },
     {
       "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-unit-name.png",
-      "sha256": "9be32ccf143e5b393d00aa6eba88a06a0d7b09df12da54629c660b88cd669631",
+      "sha256": "14d3c140988088869d9496b8d8122221b34822b8094462b86cef727d78223c30",
       "caption": "Hold the display to name the radio talking and give it an alert tone"
     },
     {
       "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-desktop.png",
-      "sha256": "0f80f60d339b59ef6492d682da1be9ecd15e17cc71cc09560f376e4805bd9a57",
+      "sha256": "305dbb96cf0b85aea3c70e4a2c64bf2287200e0cbd32c3cceb787e7a098d79af",
       "caption": "On a computer: the scanner on the left, Search on the right finding a talkgroup's patched calls"
     }
   ]
