@@ -1,0 +1,40 @@
+{
+  "id": "liveconsole",
+  "name": "Real-Time Audio Console",
+  "description": "Live, real-time audio from several talkgroups at once, like having multiple radios on: a grid of cards that each play one talkgroup or scan several, with volume, pan, patch awareness and recent calls to replay.",
+  "repository": "https://github.com/aaknitt/trunk-liveconsole",
+  "homepage": "https://github.com/aaknitt/trunk-liveconsole",
+  "license": "GPL-3.0-or-later",
+  "tier": "community",
+  "version": "0.1.0",
+  "api": 1,
+  "access": "listen",
+  "tag": "v0.1.0",
+  "commit": "249c97f31509392379b11a5a2ba19a0fec308c7e",
+  "asset": {
+    "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.0/liveconsole-0.1.0.zip",
+    "sha256": "7277a8a32d01cc3d8e943c6ba773bb03032e6e40433d6e717085b05d0ecd90b6"
+  },
+  "screenshots": [
+    {
+      "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.0/liveconsole-0.1.0-console.png",
+      "sha256": "c5ae887daf7229650eda21eb64bef59635afbbd7346b594dc09fc8773206bdfc",
+      "caption": "A console of live cards: some playing, some scanning"
+    },
+    {
+      "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.0/liveconsole-0.1.0-scan.png",
+      "sha256": "1aa88c209c0a3c1b1d40bcba314e0246376356fff1c18292d06002cbfb645be4",
+      "caption": "Scan controls, skipped talkgroups and recent calls to replay"
+    },
+    {
+      "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.0/liveconsole-0.1.0-patch.png",
+      "sha256": "96610604ec3bc6d9edb0e78bd006a1062ea452fbf940bae9170a3b78af8846ff",
+      "caption": "Patched talkgroups show together, and every call plays once"
+    },
+    {
+      "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.0/liveconsole-0.1.0-phone.png",
+      "sha256": "1d55f95e997ed84025a9d5f72306548e925810ec20df088b30ec147d830bdd23",
+      "caption": "At phone width"
+    }
+  ]
+}
