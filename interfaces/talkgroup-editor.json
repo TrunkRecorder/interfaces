@@ -1,0 +1,34 @@
+{
+  "id": "talkgroup-editor",
+  "name": "Talkgroup and Unit Editor",
+  "description": "Edit talkgroups and radio names in the browser: inline edits, CSV import with a diff, and a queue of talkgroups heard that are not in your file.",
+  "repository": "https://github.com/cofire719/trp-interface-talkgroup-editor",
+  "license": "MIT",
+  "tier": "community",
+  "version": "0.1.0",
+  "api": 1,
+  "access": "control",
+  "tag": "v0.1.0",
+  "commit": "78bcff328d77e3022f9bb3075b4a3493c9aab86b",
+  "asset": {
+    "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0.zip",
+    "sha256": "1d232bd6434708f505acb6431f8fe8311eacc53bfdbb01c7d2dcadd619f445bd"
+  },
+  "screenshots": [
+    {
+      "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0-talkgroups.png",
+      "sha256": "544929b33e12280795eb9fdc4859bcc4c2c7a2d31571532ebe47e104c5180f5a",
+      "caption": "Filter and browse a system's talkgroups"
+    },
+    {
+      "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0-editing.png",
+      "sha256": "bb6b0e43e14f31390fc88e8eef2b65324da9efcaf39448c3ee4787318642cf1c",
+      "caption": "Edit cells inline; changes stay staged until you press Apply"
+    },
+    {
+      "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0-import.png",
+      "sha256": "ffe64dda063540dcfdb740093c5af9ee223b3a958de0506e7039e5f5cec1784f",
+      "caption": "Preview a CSV import before anything is changed"
+    }
+  ]
+}
