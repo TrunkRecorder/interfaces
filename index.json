@@ -38,6 +38,36 @@
           "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.0/liveconsole-0.1.0-phone.png",
           "sha256": "1d55f95e997ed84025a9d5f72306548e925810ec20df088b30ec147d830bdd23",
           "caption": "At phone width"
+      "id": "talkgroup-editor",
+      "name": "Talkgroup and Unit Editor",
+      "description": "Edit talkgroups and radio names in the browser: inline edits, CSV import with a diff, and a queue of talkgroups heard that are not in your file.",
+      "repository": "https://github.com/cofire719/trp-interface-talkgroup-editor",
+      "license": "MIT",
+      "tier": "community",
+      "version": "0.1.0",
+      "api": 1,
+      "access": "control",
+      "tag": "v0.1.0",
+      "commit": "78bcff328d77e3022f9bb3075b4a3493c9aab86b",
+      "asset": {
+        "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0.zip",
+        "sha256": "1d232bd6434708f505acb6431f8fe8311eacc53bfdbb01c7d2dcadd619f445bd"
+      },
+      "screenshots": [
+        {
+          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0-talkgroups.png",
+          "sha256": "544929b33e12280795eb9fdc4859bcc4c2c7a2d31571532ebe47e104c5180f5a",
+          "caption": "Filter and browse a system's talkgroups"
+        },
+        {
+          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0-editing.png",
+          "sha256": "bb6b0e43e14f31390fc88e8eef2b65324da9efcaf39448c3ee4787318642cf1c",
+          "caption": "Edit cells inline; changes stay staged until you press Apply"
+        },
+        {
+          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.1.0/talkgroup-editor-0.1.0-import.png",
+          "sha256": "ffe64dda063540dcfdb740093c5af9ee223b3a958de0506e7039e5f5cec1784f",
+          "caption": "Preview a CSV import before anything is changed"
         }
       ]
     },
@@ -49,44 +79,44 @@
       "homepage": "https://github.com/MoonFire711/TRP-ScannerPro",
       "license": "MIT",
       "tier": "community",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "api": 1,
       "access": "listen",
-      "tag": "v1.2.0",
-      "commit": "ed160ed93aa39fd0330b86696e9428a6c9f7ccb3",
+      "tag": "v1.2.1",
+      "commit": "55d84530d6663f3e0278002774ef4a2ecaaf638a",
       "asset": {
-        "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0.zip",
-        "sha256": "dfda8b2572179fd9ee2b3906d7253842565b2321dd6649fd13496b3d905b8658"
+        "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.1/trp-scannerpro-1.2.1.zip",
+        "sha256": "99ec98822bfb75852dba47370d58e051b56997056ab8185fa27b0d9439c72e98"
       },
       "screenshots": [
         {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-main.png",
-          "sha256": "b86b840539923fbe64878f76147bb381612ba43c343a1ed063581f5c9ccde14d",
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.1/trp-scannerpro-1.2.1-main.png",
+          "sha256": "701f522c1c20494f97a8b1e12261123b30eed78eefb0831634727c27b9f3f437",
           "caption": "Main screen with the Backlight off keys (the default), playing a queued call"
         },
         {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-select.png",
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.1/trp-scannerpro-1.2.1-select.png",
           "sha256": "54bb8c9b8cd609cec8c22d70cb416b4e80d9ad27f108657d59305074a216eb1a",
           "caption": "Select Talkgroups with a scan list loaded, an alert tone on Metro Fire Dispatch and a talkgroup renamed"
         },
         {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-night-mode.png",
-          "sha256": "c5db35bf42edba244bbe53a228d27442c21b0d78c9d6a71a17a18599f31497a2",
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.1/trp-scannerpro-1.2.1-night-mode.png",
+          "sha256": "d6bf8b672cc7292d8aa754d485b5d2a43d2c8e6f96b65f9153ab88152398366e",
           "caption": "Night mode: the red-amber backlight (hold HOLD TG)"
         },
         {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-glowing-keys.png",
-          "sha256": "ff5a0e37e7cedf8d2566fbf65c54ab07bb138856cdf9e808fc4d6cb3ac4c2d67",
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.1/trp-scannerpro-1.2.1-glowing-keys.png",
+          "sha256": "ccb042106bae2aed66616f495ec076761bd9782f9d435e1062ab02b646abe65d",
           "caption": "Glowing orange keys, one of seven key colors"
         },
         {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-unit-name.png",
-          "sha256": "14d3c140988088869d9496b8d8122221b34822b8094462b86cef727d78223c30",
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.1/trp-scannerpro-1.2.1-unit-name.png",
+          "sha256": "c9ed781e93524a20c7965227e9a7287f1012c2b80f44745bc1a838342f8196ed",
           "caption": "Hold the display to name the radio talking and give it an alert tone"
         },
         {
-          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.0/trp-scannerpro-1.2.0-desktop.png",
-          "sha256": "305dbb96cf0b85aea3c70e4a2c64bf2287200e0cbd32c3cceb787e7a098d79af",
+          "url": "https://github.com/MoonFire711/TRP-ScannerPro/releases/download/v1.2.1/trp-scannerpro-1.2.1-desktop.png",
+          "sha256": "ef55a781cc9c6b2fb689a174ee76be03c1d9f6b2999e5642fc24d27ea2d0d8cb",
           "caption": "On a computer: the scanner on the left, Search on the right finding a talkgroup's patched calls"
         }
       ]
