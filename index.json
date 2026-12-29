@@ -20,22 +20,22 @@
       },
       "screenshots": [
         {
-          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.2/liveconsole-0.1.2-console.png",
+          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.3/liveconsole-0.1.3-console.png",
           "sha256": "c5ae887daf7229650eda21eb64bef59635afbbd7346b594dc09fc8773206bdfc",
           "caption": "A console of live cards: some playing, some scanning"
         },
         {
-          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.2/liveconsole-0.1.2-scan.png",
+          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.3/liveconsole-0.1.3-scan.png",
           "sha256": "1aa88c209c0a3c1b1d40bcba314e0246376356fff1c18292d06002cbfb645be4",
           "caption": "Scan controls, skipped talkgroups and recent calls to replay"
         },
         {
-          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.2/liveconsole-0.1.2-patch.png",
+          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.3/liveconsole-0.1.3-patch.png",
           "sha256": "96610604ec3bc6d9edb0e78bd006a1062ea452fbf940bae9170a3b78af8846ff",
           "caption": "Patched talkgroups show together, and every call plays once"
         },
         {
-          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.2/liveconsole-0.1.2-phone.png",
+          "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.3/liveconsole-0.1.3-phone.png",
           "sha256": "1d55f95e997ed84025a9d5f72306548e925810ec20df088b30ec147d830bdd23",
           "caption": "At phone width"
         }
