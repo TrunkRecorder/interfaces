@@ -76,6 +76,46 @@
       ]
     },
     {
+      "id": "trp-quick-edit",
+      "name": "TRP Quick Edit",
+      "description": "Browse recent calls and quickly edit unit names on Trunk Recorder Pro.",
+      "repository": "https://github.com/kylegibbons/trp-interface-quick-edit",
+      "homepage": "https://github.com/kylegibbons/trp-interface-quick-edit",
+      "license": "MIT",
+      "tier": "community",
+      "version": "0.1.0",
+      "api": 1,
+      "access": "control",
+      "tag": "v0.1.0",
+      "commit": "406bf94d3547c94abb5f0ad9bedc67c9f094c4f4",
+      "asset": {
+        "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0.zip",
+        "sha256": "9b5735af46c6812946120bb0300d3ca0a8f419d8b96189d17125df770967bf43"
+      },
+      "screenshots": [
+        {
+          "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-main.png",
+          "sha256": "83bdf8a24dce5ea75654d4d9483bc8f982849e796f8b15d18e05189b1ff36faf",
+          "caption": "Recent calls with per-unit timelines and playback"
+        },
+        {
+          "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-units.png",
+          "sha256": "fdc980a665e86cbeb1243433446526c8f388f14d5366546c884fcbddaa733e55",
+          "caption": "All Units table with search, filters and sorting"
+        },
+        {
+          "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-editor.png",
+          "sha256": "ee8557cbb196117e746f77ac3ac1758ac70a28b082d80f7b9b550728bccec548",
+          "caption": "Editing a unit name in the All Units table"
+        },
+        {
+          "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-phone.png",
+          "sha256": "2b503e0a81d2ebe5657530f53035bfdbf95bbbea2133c5ce8e15b44d810da13a",
+          "caption": "At phone width"
+        }
+      ]
+    },
+    {
       "id": "trp-scannerpro",
       "name": "TRP ScannerPro",
       "description": "Listen to live and recorded calls on a phone or computer. Switch scan lists, search and bookmark recordings, check talkgroup activity and recognize calls by signals, custom backlights, flags and alert tones.",
