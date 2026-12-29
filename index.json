@@ -9,14 +9,14 @@
       "homepage": "https://github.com/aaknitt/trunk-liveconsole",
       "license": "GPL-3.0-or-later",
       "tier": "community",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "api": 1,
       "access": "listen",
-      "tag": "v0.1.2",
-      "commit": "8eedeee7284b27549b367ad730691249a6a50fc6",
+      "tag": "v0.1.3",
+      "commit": "fc59e1187dfba81e08d558fbffbd2641d809cfa0",
       "asset": {
-        "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.2/liveconsole-0.1.2.zip",
-        "sha256": "ceda6b9ff3b0f407a8c062697ef5d3e8cd5b894a64acf32c9186273fc19d1401"
+        "url": "https://github.com/aaknitt/trunk-liveconsole/releases/download/v0.1.3/liveconsole-0.1.3.zip",
+        "sha256": "d461aaf53f6541bd52d688b6dc65156be036374052fa8dae9d1ed1d65007b531"
       },
       "screenshots": [
         {
