@@ -6,34 +6,34 @@
   "homepage": "https://github.com/kylegibbons/trp-interface-quick-edit",
   "license": "MIT",
   "tier": "community",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "api": 1,
   "access": "control",
-  "tag": "v0.1.0",
-  "commit": "406bf94d3547c94abb5f0ad9bedc67c9f094c4f4",
+  "tag": "v0.2.0",
+  "commit": "ddfc80f0e82acc11da28aa9e425af7df7a4d3a7d",
   "asset": {
-    "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0.zip",
-    "sha256": "9b5735af46c6812946120bb0300d3ca0a8f419d8b96189d17125df770967bf43"
+    "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.2.0/trp-quick-edit-0.2.0.zip",
+    "sha256": "788b11bf79a869dea68fea7e14b7875e7acfe65a8a0ef7558dee7939885d2da6"
   },
   "screenshots": [
     {
-      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-main.png",
-      "sha256": "83bdf8a24dce5ea75654d4d9483bc8f982849e796f8b15d18e05189b1ff36faf",
+      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.2.0/trp-quick-edit-0.2.0-main.png",
+      "sha256": "f20b3ff165df8d25b09bfc6f03944300d0af8d2c5f459b4c931b53112420ba35",
       "caption": "Recent calls with per-unit timelines and playback"
     },
     {
-      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-units.png",
-      "sha256": "fdc980a665e86cbeb1243433446526c8f388f14d5366546c884fcbddaa733e55",
+      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.2.0/trp-quick-edit-0.2.0-units.png",
+      "sha256": "0ed1adaa4b209af176e6aa8e1dd00b7e965f957b269ccadf9fa145bfc5a02d7a",
       "caption": "All Units table with search, filters and sorting"
     },
     {
-      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-editor.png",
-      "sha256": "ee8557cbb196117e746f77ac3ac1758ac70a28b082d80f7b9b550728bccec548",
+      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.2.0/trp-quick-edit-0.2.0-editor.png",
+      "sha256": "76acd6b855e92ad584e5d8a7a1d8f6abe2963b1379b713fc9722cac68d0b1e93",
       "caption": "Editing a unit name in the All Units table"
     },
     {
-      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.1.0/trp-quick-edit-0.1.0-phone.png",
-      "sha256": "2b503e0a81d2ebe5657530f53035bfdbf95bbbea2133c5ce8e15b44d810da13a",
+      "url": "https://github.com/kylegibbons/trp-interface-quick-edit/releases/download/v0.2.0/trp-quick-edit-0.2.0-phone.png",
+      "sha256": "a28b29ced97028a20b5cc95d69f2e9a6b8f7d6c2f0215abd81382a5599088463",
       "caption": "At phone width"
     }
   ]
