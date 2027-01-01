@@ -2,7 +2,7 @@
 """The registry's tools.
 
   registry.py add-release <repository URL> <tag> [--tier official|community]
-      Write interfaces/<id>.json for a release, from its SHA256SUMS and the
+      Write interfaces/<id>.json (and, for a new one, its approval) for a release, from its SHA256SUMS and the
       interface.json in its archive.
   registry.py check [interfaces/<id>.json ...] [--quick] [--changed-since <ref>]
       Check entries (all of them by default). --quick skips the network.
@@ -27,6 +27,9 @@ import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import approved  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 INTERFACES = ROOT / "interfaces"
@@ -66,6 +69,17 @@ class Problem(Exception):
     pass
 
 
+class Unreachable(Problem):
+    """Says nothing of what was asked for: try again later."""
+
+
+def http_problem(what, e):
+    """A Problem for a request that failed."""
+    if isinstance(e, urllib.error.HTTPError):
+        return (Unreachable if e.code in (403, 429) or e.code >= 500 else Problem)(f"{what}: {e.code} {e.reason}")
+    return Unreachable(f"{what}: {e}")
+
+
 # ─── GitHub ──────────────────────────────────────────────────────────────
 
 def github(path):
@@ -78,8 +92,8 @@ def github(path):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return json.load(r)
-    except urllib.error.HTTPError as e:
-        raise Problem(f"GitHub API {path}: {e.code} {e.reason}") from None
+    except OSError as e:
+        raise http_problem(f"GitHub API {path}", e) from None
 
 
 def download(url, limit=MAX_ARCHIVE):
@@ -87,8 +101,8 @@ def download(url, limit=MAX_ARCHIVE):
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             data = r.read(limit + 1)
-    except urllib.error.HTTPError as e:
-        raise Problem(f"{url}: {e.code} {e.reason}") from None
+    except OSError as e:
+        raise http_problem(url, e) from None
     if len(data) > limit:
         raise Problem(f"{url}: over {limit >> 20} MB, more than the recorder downloads")
     return data
@@ -182,6 +196,10 @@ def dump(entry):
     if isinstance(ordered.get("screenshots"), list):
         ordered["screenshots"] = [{k: s[k] for k in SHOT_FIELDS if k in s} if isinstance(s, dict) else s for s in ordered["screenshots"]]
     return json.dumps(ordered, indent=2, ensure_ascii=False) + "\n"
+
+
+def entry_path(id):
+    return INTERFACES / f"{id}.json"
 
 
 def entries():
@@ -490,7 +508,8 @@ def make_entry(m, repository, tag, commit, tier, asset, files):
     return entry
 
 
-def add_release(repository, tag, tier=None):
+def release_entry(repository, tag, tier=None):
+    """The entry for a release, from its files. Runs none of them."""
     owner, repo = parse_repository(repository)
     repository = f"https://github.com/{owner}/{repo}"
     rel = github(f"/repos/{owner}/{repo}/releases/tags/{tag}")
@@ -526,7 +545,7 @@ def add_release(repository, tag, tier=None):
         raise Problem(f"the archive is {name}, but its interface.json says {id} {version}: it should be {asset_name(id, version)}")
     if tag != f"v{version}":
         raise Problem(f"the tag is {tag}, but interface.json's version is {version}")
-    path = INTERFACES / f"{id}.json"
+    path = entry_path(id)
     old = load(path) if path.exists() else {}
     if old and parse_repository(old["repository"]) != (owner, repo):
         raise Problem(f"interfaces/{id}.json is {old['repository']}'s: the id {id!r} is taken")
@@ -536,8 +555,17 @@ def add_release(repository, tag, tier=None):
     problems = validate(entry, id) + check_archive(data, entry)
     if problems:
         raise Problem(f"{repository} {tag}:\n  " + "\n  ".join(problems))
+    return entry
+
+
+def add_release(repository, tag, tier=None):
+    entry = release_entry(repository, tag, tier)
+    id, version = entry["id"], entry["version"]
+    path = entry_path(id)
+    old = load(path) if path.exists() else {}
     INTERFACES.mkdir(exist_ok=True)
     path.write_text(dump(entry))
+    approved.add(id, github("/repos/{}/{}".format(*parse_repository(entry["repository"]))))
     build_index()
     was = f" (was {old['version']})" if old else ""
     shots = len(entry.get("screenshots", []))
@@ -562,10 +590,13 @@ def check_entry(path, quick):
         return problems
     owner, repo = parse_repository(entry["repository"])
     try:
+        moved = approved.moved(approved.load()[entry["id"]], github(f"/repos/{owner}/{repo}"))
+        if moved:
+            problems.append(moved)
         now = tag_commit(owner, repo, entry["tag"])
         if now != entry["commit"]:
             problems.append(f"tag {entry['tag']} now points at {now[:7]}, not {entry['commit'][:7]}: it was moved")
-    except Problem as e:
+    except (Problem, KeyError) as e:
         problems.append(str(e))
     # The screenshots the store shows: each the picture the entry pins. (That
     # each is the same as the one in the archive is check_archive's.)
@@ -607,6 +638,9 @@ def check(paths, quick):
             failed = True
     if INDEX.exists() and INDEX.read_text() != build_index(write=False):
         print("index.json is out of date: run tools/registry.py build-index")
+        failed = True
+    for p in approved.problems(e["id"] for e in entries()):
+        print(p)
         failed = True
     for path in paths:
         name = Path(path).relative_to(ROOT) if Path(path).is_absolute() and ROOT in Path(path).parents else path
