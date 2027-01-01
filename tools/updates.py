@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Publishes new releases of what the registry has approved.
 
-  updates.py find             What's new, as JSON: what can be published, and what can't yet and why.
+  updates.py find             What's new, as JSON: what can be published, and what can't and why.
   updates.py apply <id>       Write the entry of one that `find` found (in $FOUND), to be checked.
   updates.py publish          Commit and push the found ones whose check passed.
-  updates.py issues           An issue for each entry with a release that waits or needs a maintainer.
+  updates.py issues           An issue for each entry with a release that needs a maintainer.
 
 .github/workflows/updates.yml runs these. Each is a job of its own, because a
 check may run what was released: `find` runs nothing it downloads and hands the
@@ -12,8 +12,7 @@ entries on as a job's output, and only `publish`, which downloads nothing, can w
 
 A release is published without anyone looking at it when its repository is the
 one approved (approved.json), it's a later version, and it asks for nothing a
-maintainer should see first (`reasons_to_hold`). A community one waits a day
-first, so that a maintainer, or its author, can stop it.
+maintainer should see first (`reasons_to_hold`).
 
 The same file is in TrunkRecorder/plugins and TrunkRecorder/interfaces: change both.
 """
@@ -33,8 +32,6 @@ import approved  # noqa: E402
 import registry  # noqa: E402
 
 HOUR = 3600
-# How long a release waits, by the entry's tier.
-WAIT = {"official": 0, "community": 24 * HOUR}
 # A release this new that can't be read may still be uploading its files.
 SETTLING = 2 * HOUR
 # The fields a maintainer approves again when they change. (`repository` can't: see approved.py.)
@@ -57,12 +54,8 @@ def unix(t):
     return timegm(time.strptime(t, "%Y-%m-%dT%H:%M:%SZ"))
 
 
-def utc(t):
-    return time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(t))
-
-
 def released(rel):
-    """When a release became what it is now: replacing one of its files starts its wait again."""
+    """When a release became what it is now: one of its files may have been replaced."""
     return max(unix(t) for t in [rel["published_at"], *(a["updated_at"] for a in rel.get("assets", []))])
 
 
@@ -89,7 +82,7 @@ def reasons_to_hold(old, new):
 
 def look(entry, approval, now, go_ahead=None):
     """(the entry to publish, or None; [what to say of each release that isn't]).
-    `go_ahead` is a version a maintainer said to publish: it neither waits nor is held."""
+    `go_ahead` is a version a maintainer said to publish: it isn't held."""
     owner, repo = registry.parse_repository(entry["repository"])
     ready, notes = None, []
 
@@ -112,10 +105,6 @@ def look(entry, approval, now, go_ahead=None):
         if approval.get("updates") == "manual" and not said_yes:
             note(version, "held", why=["its updates are published by hand (`approved.json`)"])
             break
-        until = released(rel) + WAIT[entry["tier"]]
-        if now < until and not said_yes:
-            note(version, "waiting", until=until)
-            continue
         try:
             new = registry.release_entry(entry["repository"], rel["tag_name"], entry["tier"])
             if new["id"] != entry["id"]:
@@ -165,8 +154,6 @@ def summary(found):
 
 
 def explain(n):
-    if n["state"] == "waiting":
-        return f"publishes after {utc(n['until'])}"
     return "; ".join(re.sub(r"\s+", " ", w)[:500] for w in n["why"])
 
 
@@ -244,25 +231,22 @@ def issue(id, notes):
     """(title, body) for an entry's releases that a maintainer may want to act on."""
     n = notes[0]
     versions = ", ".join(x["version"] for x in notes)
-    held = any(x["state"] != "waiting" for x in notes)
     kind = registry.entry_path(id).parent.name
     lines = [marker(id), ""]
     for x in notes:
-        says = {"waiting": "Publishes by itself after " + utc(x.get("until", 0)) + ".", "held": "Needs a maintainer: ", "failed": "Can't be published: "}[x["state"]]
-        if x["state"] != "waiting":
-            says += explain(x) + "."
+        says = {"held": "Needs a maintainer: ", "failed": "Can't be published: "}[x["state"]] + explain(x) + "."
         lines.append(f"- **{x['version']}** ([release]({n['repository']}/releases/tag/v{x['version']}), [changes]({n['repository']}/compare/{n['commit']}...v{x['version']})): {says}")
     run = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', f'TrunkRecorder/{kind}')}/actions/workflows/updates.yml"
     lines += [
         "",
         f"{n['was']} is listed now.",
         "",
-        f"- **Publish one now:** [run the workflow]({run}) with `{id}` and the version. (Not for a repository that changed hands, or a failed check.)",
+        f"- **Publish one:** [run the workflow]({run}) with `{id}` and the version. (Not for a repository that changed hands, or a failed check.)",
         f"- **Stop one:** add its version to `blocked` under `{id}` in `approved.json`.",
         "",
         "This issue closes by itself.",
     ]
-    return f"{id} {versions}: " + ("needs a maintainer" if held else "waiting"), "\n".join(lines)
+    return f"{id} {versions}: needs a maintainer", "\n".join(lines)
 
 
 def sync_issues(found, failed):
@@ -282,7 +266,7 @@ def sync_issues(found, failed):
         if m and i["user"]["login"] == BOT and "pull_request" not in i:
             ours[m[1]] = i
     for id in sorted(set(notes) | set(ours)):
-        mine = [n for n in notes.get(id, []) if n["state"] in ("waiting", "held", "failed")]
+        mine = [n for n in notes.get(id, []) if n["state"] in ("held", "failed")]
         # Not known this time: whatever was said stands.
         states = {n["state"] for n in notes.get(id, [])}
         if "unreachable" in states or ("settling" in states and not mine):
@@ -314,11 +298,11 @@ def main():
     ap = argparse.ArgumentParser(prog="updates.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("find", help="what's new")
-    f.add_argument("--publish", nargs=2, metavar=("ID", "VERSION"), default=(None, None), help="one that needn't wait and isn't held: a maintainer looked at it")
+    f.add_argument("--publish", nargs=2, metavar=("ID", "VERSION"), default=(None, None), help="one that isn't held: a maintainer looked at it")
     a = sub.add_parser("apply", help="write the entry of one that was found")
     a.add_argument("id")
     sub.add_parser("publish", help="commit and push those whose check passed")
-    sub.add_parser("issues", help="say what waits or needs a maintainer")
+    sub.add_parser("issues", help="say what needs a maintainer")
     args = ap.parse_args()
     if args.cmd == "find":
         go_ahead = tuple((s or "").strip() or None for s in args.publish)

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       id:
-        description: "Publish one now, without the wait: its id"
+        description: "Publish one that is held: its id"
         required: false
       version:
         description: "...and its version (1.2.3)"
@@ -94,6 +94,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 tools/updates.py publish
-      - name: Say what waits
+      - name: Say what needs a maintainer
         if: ${{ !cancelled() }}
         run: python3 tools/updates.py issues
