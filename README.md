@@ -46,22 +46,16 @@ To write an interface, start from the
 the checks below on a later version, and commits its entry. It takes full releases made with the
 template's release workflow, not prereleases.
 
-- **An official interface's** release is published in the next run.
-- **A community interface's** waits 24 hours first, so that there's time to stop a bad one. Replacing a
-  release's files starts its wait again; releasing another version doesn't. To withdraw a release
-  that's waiting, delete it or mark it a prerelease.
-- **A maintainer looks first** when its name or license changes, or it asks for control when it asked to listen, when the repository has changed hands or isn't the one
-  that was approved, and when a check fails.
-
-A release that waits or needs a maintainer has an issue here, which closes by itself.
+Nobody reads an update before it's published: the checks prove where it came from, not that it does
+no harm. A maintainer looks first when its name or license changes, or it asks for control when it asked to listen, when the repository has changed hands or isn't the one
+that was approved, and when a check fails. Such a release has an issue here, which closes by itself.
 
 ### For maintainers
 
 `approved.json` says which repositories are approved, by GitHub's numbers for the repository and its
 owner. `add-release` adds a new interface's.
 
-- **Publish one now:** run the Updates workflow with its id and version. It neither waits nor is
-  held, but it's still checked. (A repository that changed hands needs a pull request: delete
+- **Publish one that's held:** run the Updates workflow with its id and version. It's still checked. (A repository that changed hands needs a pull request: delete
   `interfaces/<id>.json`, then `add-release` approves it again, where it is now.)
 - **Stop a version:** `"blocked": ["1.2.3"]` under its id in `approved.json`. If it's published
   already, put its entry back in the same commit (the file from before, then

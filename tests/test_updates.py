@@ -42,18 +42,12 @@ class Look(unittest.TestCase):
             ready, notes = updates.look(old, approval, NOW, go_ahead)
         return ready and ready["version"], [(n["version"], n["state"]) for n in notes]
 
-    def test_a_community_release_waits_a_day(self):
-        self.assertEqual(self.look([release("1.3.0", 23)]), (None, [("1.3.0", "waiting")]))
-        self.assertEqual(self.look([release("1.3.0", 25)]), ("1.3.0", []))
+    def test_published_at_once_whoevers_it_is(self):
+        for tier in ("community", "official"):
+            self.assertEqual(self.look([release("1.3.0", 0)], tier=tier), ("1.3.0", []))
 
-    def test_an_official_one_doesnt(self):
-        self.assertEqual(self.look([release("1.3.0", 0)], tier="official"), ("1.3.0", []))
-
-    def test_replacing_a_file_starts_the_wait_again(self):
-        self.assertEqual(self.look([release("1.3.0", 100, assets=[100, 1])]), (None, [("1.3.0", "waiting")]))
-
-    def test_releasing_often_doesnt_hold_up_the_ones_before(self):
-        self.assertEqual(self.look([release("1.5.0", 1), release("1.4.0", 30), release("1.3.0", 50)]), ("1.4.0", [("1.5.0", "waiting")]))
+    def test_the_latest_of_several(self):
+        self.assertEqual(self.look([release("1.3.0"), release("1.10.0"), release("1.4.0")]), ("1.10.0", []))
 
     def test_only_later_full_releases(self):
         rs = [release("1.2.0"), release("1.1.9"), release("2.0.0", prerelease=True), release("2.0.0", draft=True), release("2.0.0-beta"), {**release("2.0.0"), "tag_name": "nightly"}]
@@ -82,13 +76,14 @@ class Look(unittest.TestCase):
         self.assertEqual(self.look([release("1.3.0")], manual, go_ahead="1.3.0"), ("1.3.0", []))
 
     def test_a_maintainers_go_ahead_is_for_one_version(self):
-        self.assertEqual(self.look([release("1.3.0", 1)], go_ahead="1.3.0"), ("1.3.0", []))
-        self.assertEqual(self.look([release("1.4.0", 1)], go_ahead="1.3.0"), (None, [("1.4.0", "waiting")]))
+        self.assertEqual(self.look([release("1.4.0")], new={"license": "Proprietary"}, go_ahead="1.3.0"), (None, [("1.4.0", "held")]))
 
     def test_files_may_still_be_uploading(self):
         bad = registry.Problem("no SHA256SUMS")
-        self.assertEqual(self.look([release("1.3.0", 1)], tier="official", new=bad), (None, [("1.3.0", "settling")]))
-        self.assertEqual(self.look([release("1.3.0", 3)], tier="official", new=bad), (None, [("1.3.0", "failed")]))
+        self.assertEqual(self.look([release("1.3.0", 1)], new=bad), (None, [("1.3.0", "settling")]))
+        self.assertEqual(self.look([release("1.3.0", 3)], new=bad), (None, [("1.3.0", "failed")]))
+        # One of them replaced just now.
+        self.assertEqual(self.look([release("1.3.0", 100, assets=[100, 1])], new=bad), (None, [("1.3.0", "settling")]))
 
     def test_github_out_of_reach(self):
         with mock.patch.object(registry, "github", side_effect=OSError("down")):
@@ -163,28 +158,28 @@ class Issues(unittest.TestCase):
         return calls
 
     def note(self, state, version="1.3.0", **more):
-        return {"id": "pager", "was": "1.2.0", "repository": ENTRY["repository"], "commit": ENTRY["commit"], "version": version, "state": state, "until": NOW, "why": ["its name changes"], **more}
+        return {"id": "pager", "was": "1.2.0", "repository": ENTRY["repository"], "commit": ENTRY["commit"], "version": version, "state": state, "why": ["its name changes"], **more}
 
     def opened(self, notes, by=updates.BOT):
         title, body = updates.issue("pager", notes)
         return {"number": 7, "title": title, "body": body, "user": {"login": by}}
 
     def test_opened_once_and_closed_when_done(self):
-        waiting = [self.note("waiting")]
-        [(method, path, body)] = self.sync(waiting)
-        self.assertEqual((method, path, body["title"]), ("POST", "/issues", "pager 1.3.0: waiting"))
-        self.assertEqual(self.sync(waiting, [self.opened(waiting)]), [])
-        self.assertEqual(self.sync([], [self.opened(waiting)]), [("PATCH", "/issues/7", {"state": "closed"})])
+        held = [self.note("held")]
+        [(method, path, body)] = self.sync(held)
+        self.assertEqual((method, path, body["title"]), ("POST", "/issues", "pager 1.3.0: needs a maintainer"))
+        self.assertEqual(self.sync(held, [self.opened(held)]), [])
+        self.assertEqual(self.sync([], [self.opened(held)]), [("PATCH", "/issues/7", {"state": "closed"})])
 
     def test_says_when_it_changes(self):
-        calls = self.sync([self.note("held")], [self.opened([self.note("waiting")])])
+        calls = self.sync([self.note("held", "1.4.0")], [self.opened([self.note("held")])])
         self.assertEqual([c[:2] for c in calls], [("PATCH", "/issues/7"), ("POST", "/issues/7/comments")])
 
     def test_github_out_of_reach_changes_nothing(self):
-        self.assertEqual(self.sync([self.note("unreachable", None)], [self.opened([self.note("waiting")])]), [])
+        self.assertEqual(self.sync([self.note("unreachable", None)], [self.opened([self.note("held")])]), [])
 
     def test_someone_elses_issue_is_left_alone(self):
-        self.assertEqual(self.sync([], [self.opened([self.note("waiting")], by="someone")]), [])
+        self.assertEqual(self.sync([], [self.opened([self.note("held")], by="someone")]), [])
 
     def test_a_failed_check(self):
         e = registry.entries()[0]
