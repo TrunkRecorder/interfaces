@@ -48,28 +48,28 @@
       "repository": "https://github.com/cofire719/trp-interface-talkgroup-editor",
       "license": "MIT",
       "tier": "community",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "api": 1,
       "access": "control",
-      "tag": "v0.3.0",
-      "commit": "8b4a64ed724aee18989eb1e60320aea3c846aa38",
+      "tag": "v0.3.1",
+      "commit": "dcf0269755c8a88ceb9b22f5e63af5c5365b9711",
       "asset": {
-        "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.0/talkgroup-editor-0.3.0.zip",
-        "sha256": "a5d0dbb60ac69eb909d551efd1b08da476089654170d7ee23815743fecd88909"
+        "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.1/talkgroup-editor-0.3.1.zip",
+        "sha256": "6c21f7cc8b2b6de07fcacb264ee4e3a70c5c7a8f8aa08bfd65c722ab022d1674"
       },
       "screenshots": [
         {
-          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.0/talkgroup-editor-0.3.0-talkgroups.png",
+          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.1/talkgroup-editor-0.3.1-talkgroups.png",
           "sha256": "e7b68515f1fc7800cbb82a63eaa716226512d389ebdbc3f5f75d19bd138a3e85",
           "caption": "Rows are colour-coded by service, with the hex ID beside each talkgroup"
         },
         {
-          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.0/talkgroup-editor-0.3.0-editing.png",
+          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.1/talkgroup-editor-0.3.1-editing.png",
           "sha256": "f4c188b16e401f45249a48c0e15644278bdc945c6fb8aafb6ddb85de703768aa",
           "caption": "Edit cells inline; changes stay staged until you press Apply"
         },
         {
-          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.0/talkgroup-editor-0.3.0-import.png",
+          "url": "https://github.com/cofire719/trp-interface-talkgroup-editor/releases/download/v0.3.1/talkgroup-editor-0.3.1-import.png",
           "sha256": "6700fd856a69c6dab6b9fbaa8654b31e15778bfc7a1936edcfe3f1258a52bb75",
           "caption": "Preview a CSV import before anything is changed"
         }
